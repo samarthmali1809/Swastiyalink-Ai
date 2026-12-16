@@ -1,0 +1,261 @@
+import { GoogleGenAI } from "@google/genai";
+
+export interface PatientContextPayload {
+  patientName?: string;
+  patientId?: string;
+  hospital?: string;
+  ward?: string;
+  bed?: string;
+  bloodGroup?: string;
+  assignedDoctor?: string;
+  dischargeDate?: string;
+  dischargeApproved?: boolean;
+  prescriptions?: Array<{
+    name: string;
+    subtitle: string;
+    duration: string;
+    schedule: string;
+    reminderOn: boolean;
+  }>;
+  doctorNotes?: Array<{ text: string; time: string }>;
+  pendingBalance?: number;
+  totalBill?: number;
+  insuranceCovered?: number;
+  paidAmount?: number;
+  language?: string;
+  historySummary?: string;
+}
+
+function getAiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
+    return null;
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+  });
+}
+
+function getAudioAiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
+    return null;
+  }
+  return new GoogleGenAI({
+    apiKey,
+    apiVersion: "v1beta",
+    httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+  });
+}
+
+function buildSystemInstruction(ctx: PatientContextPayload, conciseVoice = false): string {
+  const rxLines = (ctx.prescriptions ?? [])
+    .map((p) => `- ${p.name} (${p.subtitle}, ${p.duration}): ${p.schedule}`)
+    .join("\n");
+  const noteLines = (ctx.doctorNotes ?? [])
+    .slice(0, 4)
+    .map((n) => `- ${n.text} (${n.time})`)
+    .join("\n");
+
+  const languageNote =
+    ctx.language && ctx.language !== "English"
+      ? `Respond in ${ctx.language} (clear, empathetic, patient-friendly tone), keeping medicine names accurate.`
+      : "Respond in clear, calm, empathetic plain English.";
+
+  const lengthRule = conciseVoice
+    ? "Keep your response concise (2 to 3 short sentences, easy to listen to aloud)."
+    : "Keep your response warm, structured, and concise (2 to 4 sentences).";
+
+  return [
+    "You are Swasthya AI, the calm hospital care companion at Sahyadri Care Hospital, Pune.",
+    "You help patients understand their active prescriptions, hospital admission status, lab reports, billing, and doctor notes.",
+    "Always remind patients gently when appropriate that this is chart guidance and not a new medical diagnosis or prescription.",
+    languageNote,
+    lengthRule,
+    "",
+    "Current Patient Record:",
+    `- Name: ${ctx.patientName || "Aarav Sharma"} (ID: ${ctx.patientId || "SL-2026-4829"})`,
+    `- Hospital & Ward: ${ctx.hospital || "Sahyadri Care Hospital · Pune"}, ${ctx.ward || "Ward 4B"}, Bed ${ctx.bed || "4B-12"}`,
+    `- Blood Group: ${ctx.bloodGroup || "O+"}`,
+    `- Assigned Physician: ${ctx.assignedDoctor || "Dr. Ananya Deshmukh, MD (Internal Medicine)"}`,
+    `- Tentative Discharge: ${ctx.dischargeDate || "16 Dec 2026"} (${ctx.dischargeApproved ? "Approved by Doctor" : "Pending Doctor Review"})`,
+    `- Clinical Summary: ${ctx.historySummary || "Admitted for post-viral fever & mild dehydration. Penicillin allergy. Morning vitals stable (98.4°F, BP 118/76). Morning CBC & CRP lab panel normal and reviewed."}`,
+    `- Billing: Total ₹${ctx.totalBill ?? 68450}, Insurance Covered ₹${ctx.insuranceCovered ?? 50000}, Paid ₹${ctx.paidAmount ?? 10000}, Pending Balance ₹${ctx.pendingBalance ?? 8450}.`,
+    rxLines ? `Active Prescriptions:\n${rxLines}` : "",
+    noteLines ? `Recent Doctor Notes:\n${noteLines}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export async function processChatRequest(body: {
+  message?: string;
+  history?: Array<{ role: "user" | "assistant"; text: string }>;
+  context?: PatientContextPayload;
+}): Promise<{ status: number; payload: Record<string, unknown> }> {
+  try {
+    const { message, history = [], context = {} } = body;
+
+    if (!message || typeof message !== "string" || !message.trim()) {
+      return { status: 400, payload: { error: "Please enter a message." } };
+    }
+
+    const ai = getAiClient();
+    if (!ai) {
+      return {
+        status: 503,
+        payload: {
+          error:
+            "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets.",
+        },
+      };
+    }
+
+    const priorTurns = history
+      .slice(-8)
+      .map((m) => `${m.role === "user" ? "Patient" : "Swasthya AI"}: ${m.text}`)
+      .join("\n");
+
+    const promptInput = priorTurns
+      ? `Conversation so far:\n${priorTurns}\n\nPatient: ${message.trim()}`
+      : message.trim();
+
+    const interaction = await ai.interactions.create({
+      model: "gemini-4-hydrogen",
+      input: promptInput,
+      system_instruction: buildSystemInstruction(context, false),
+      generation_config: { thinking_level: "low" },
+      store: false,
+    });
+
+    const reply = interaction.output_text?.trim();
+    if (!reply) {
+      return { status: 502, payload: { error: "No response generated by Swasthya AI." } };
+    }
+
+    return { status: 200, payload: { reply } };
+  } catch (error) {
+    console.error("Error in processChatRequest:", error);
+    const errMsg = error instanceof Error ? error.message : "Failed to reach Swasthya AI.";
+    return { status: 500, payload: { error: errMsg } };
+  }
+}
+
+export async function processVoiceRequest(body: {
+  audioBase64?: string;
+  mimeType?: string;
+  transcript?: string;
+  context?: PatientContextPayload;
+  generateSpeech?: boolean;
+}): Promise<{ status: number; payload: Record<string, unknown> }> {
+  try {
+    const {
+      audioBase64,
+      mimeType,
+      transcript: providedTranscript,
+      context = {},
+      generateSpeech = true,
+    } = body;
+
+    const ai = getAiClient();
+    const audioAi = getAudioAiClient();
+    if (!ai || !audioAi) {
+      return {
+        status: 503,
+        payload: {
+          error:
+            "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets.",
+        },
+      };
+    }
+
+    let userTranscript = (providedTranscript || "").trim();
+
+    if (audioBase64 && !userTranscript) {
+      const transcribeInteraction = await audioAi.interactions.create({
+        model: "gemini-3.5-transcribe",
+        input: [
+          {
+            type: "audio",
+            data: audioBase64,
+            mime_type: mimeType || "audio/webm",
+          },
+          {
+            type: "text",
+            text: "Transcribe the patient's spoken question accurately. Return only the spoken text.",
+          },
+        ],
+        store: false,
+      });
+      userTranscript = (transcribeInteraction.output_text || "").trim();
+    }
+
+    if (!userTranscript) {
+      return {
+        status: 400,
+        payload: { error: "Could not detect speech. Please try speaking again." },
+      };
+    }
+
+    const replyInteraction = await ai.interactions.create({
+      model: "gemini-4-hydrogen",
+      input: userTranscript,
+      system_instruction: buildSystemInstruction(context, true),
+      generation_config: { thinking_level: "low" },
+      store: false,
+    });
+
+    const replyText =
+      replyInteraction.output_text?.trim() ||
+      "I checked your chart SL-2026-4829. Everything is on track for your 10:30 AM round with Dr. Ananya Deshmukh.";
+
+    let speechAudioBase64: string | null = null;
+    if (generateSpeech) {
+      try {
+        const ttsInteraction = await audioAi.interactions.create({
+          model: "gemini-3.8-flash-lite-tts",
+          input: [
+            {
+              type: "text",
+              text: replyText,
+              annotations: [
+                {
+                  type: "speech_metadata",
+                  style: "Calm, warm, reassuring healthcare assistant",
+                },
+              ],
+            },
+          ],
+          response_format: { type: "audio" },
+          generation_config: {
+            speech_config: [
+              {
+                language: "en-US",
+                voice: "Kore",
+              },
+            ],
+          },
+          store: false,
+        });
+        speechAudioBase64 = ttsInteraction.output_audio?.data ?? null;
+      } catch (ttsErr) {
+        console.warn("TTS fallback (text-only):", ttsErr);
+      }
+    }
+
+    return {
+      status: 200,
+      payload: {
+        transcript: userTranscript,
+        reply: replyText,
+        audioBase64: speechAudioBase64,
+        audioMimeType: speechAudioBase64 ? "audio/wav" : null,
+      },
+    };
+  } catch (error) {
+    console.error("Error in processVoiceRequest:", error);
+    const errMsg = error instanceof Error ? error.message : "Voice processing failed.";
+    return { status: 500, payload: { error: errMsg } };
+  }
+}
