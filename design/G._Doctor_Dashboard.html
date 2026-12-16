@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwasthyaLink AI — Doctor Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f89b2a80fada428===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A9B83',
+        'on-primary': '#111F0E',
+        'primary-deep': '#53634E',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#E4F6DB',
+        'on-primary-container': '#263422',
+        'secondary': '#9EAFB9',
+        'on-secondary': '#0D1E25',
+        'secondary-container': '#E2F3FE',
+        'on-secondary-container': '#23333B',
+        'accent': '#D8C8B5',
+        'on-accent': '#221A0E',
+        'accent-container': '#F1E0CC',
+        'on-accent-container': '#382F22',
+        'surface': '#F8F7F3',
+        'on-surface': '#292C29',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#292C29',
+        'surface-container-low': '#F2F1ED',
+        'on-surface-variant': '#5C6058',
+        'warm-grey': '#858780',
+        'outline': '#E9E7E1',
+        'outline-variant': '#C7C7C3',
+        'success': '#3C6E47',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F6DB',
+        'on-success-container': '#111F0E',
+        'warning': '#8C6218',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDB',
+        'on-warning-container': '#221A0E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col px-page-margin py-6 gap-5">
+
+    <!-- Doctor Profile Header -->
+    <header class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD70BpFx-_l6NGYYsNEpJzgQ3Q4YbaPqXVEAjN3ZLJT6w7gA3pN6d5Gb1kcUoeeiqpjYilrDhBfJsU3e9ymA0DyQAHQiwImDZFcgzrIA2oaLzzzPxS9TZVrtCy8ITsdww4ly2B5xM1UDC11cXhKm46Ss_UdTbdTYK2PI4f8AvXPxbDBfmVEDl8yipCG08J_vE4_2GZAGTXaetGrU1UpErg4l2gs2DcITZexF3FRXl5eObYN3cqk" alt="Dr. Ananya Deshmukh" class="w-12 h-12 rounded-full object-cover border border-outline shadow-sm" data-stitch-original-src="0e911e9e345e66d0===../../images/doctor_ananya.jpg">
+        <div>
+          <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Dr. Ananya Deshmukh</h1>
+          <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">MD, Internal Medicine · Ward 4B</p>
+        </div>
+      </div>
+      <a href="../patient-home/PatientHomeDashboard.html" class="px-3 py-1.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface-variant hover:bg-surface-container-low">
+        <span data-design-text-token="label-sm">Patient View</span>
+      </a>
+    </header>
+
+    <!-- Assigned Patients Selector -->
+    <section class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Assigned Patients (2)</h2>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Morning Round</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="selectPatient(&#39;aarav&#39;)" id="pat-aarav" class="p-3 rounded-lg border border-primary-deep bg-primary-container text-left flex items-center gap-2.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAemEY3utQcntq6qcKdbr0GSumlZkCJe0lcS97THnK-IC2dmNhRdpdv-VqrUAzeqmj3AUh8I4PBp-LV8VoP_OMzjoFn6sqv7RunXmGEec-K-Jo8XimD9HiFwmmIREfmbQGt87qJi2kLf3y4rfSWcN2Oxr0839pVz817CFsYRQz2eFD9-gDN7eGCdUve0nrKsx8-MJQLDqITfRJlFrXjF5tgUpOQWM0z7_jXbLjvrPanNVnuwGmdgQ" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="225077189a7ab4f2===../../images/patient_aarav.jpg">
+          <div>
+            <p class="font-title text-label-lg text-on-primary-container" data-design-text-token="label-lg">Aarav S.</p>
+            <p class="font-mono text-label-sm text-on-primary-container" data-design-text-token="label-sm">Bed 4B-12</p>
+          </div>
+        </button>
+        <button type="button" onclick="selectPatient(&#39;meera&#39;)" id="pat-meera" class="p-3 rounded-lg border border-outline bg-surface-container text-left flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-title text-label-lg">MN</div>
+          <div>
+            <p class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Meera Nair</p>
+            <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bed 4B-08</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Selected Patient Clinical Summary -->
+    <section class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="clin-name" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Aarav Sharma, 32M</h3>
+          <p id="clin-id" class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">SL-2026-4829 · O+ · Day 3</p>
+        </div>
+        <span id="discharge-badge" class="px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Pending Review</span>
+      </div>
+      <p id="clin-history" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">History: Penicillin allergy. Admitted for post-viral fever &amp; dehydration. Morning vitals stable (98.4°F, BP 118/76).</p>
+
+      <!-- Discharge Approval Toggle -->
+      <button type="button" id="approve-discharge-btn" onclick="toggleDischargeApproval()" class="w-full py-3 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+        <span data-design-text-token="label-lg">Approve Discharge</span>
+      </button>
+    </section>
+
+    <!-- Treatment Updates & Doctor Notes -->
+    <section class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Doctor Notes &amp; Updates</h3>
+        <button type="button" onclick="toggleRxModal()" class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">+ Add Rx</button>
+      </div>
+      <div id="notes-list" class="flex flex-col gap-2">
+        <div class="p-3 rounded bg-surface-container-low border border-outline">
+          <p class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Afebrile for 24 hrs. Continue oral hydration and complete 5-day Augmentin course.</p>
+          <p class="font-label text-label-sm text-on-surface-variant mt-1" data-design-text-token="label-sm">16 Dec · 09:15 AM</p>
+        </div>
+      </div>
+      <form onsubmit="addDoctorNote(event)" class="flex items-center gap-2">
+        <input id="note-input" type="text" placeholder="Write clinical note..." class="flex-1 px-3.5 py-2.5 rounded-full bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+        <button type="submit" class="px-4 py-2.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-sm">Save</button>
+      </form>
+    </section>
+
+    <!-- Add Prescription Inline Drawer -->
+    <section id="rx-modal" class="bg-primary-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-3" hidden>
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-title-md text-on-primary-container" data-design-text-token="title-md">Create Prescription</h3>
+        <button type="button" onclick="toggleRxModal()" class="font-label text-label-sm text-on-primary-container">Close</button>
+      </div>
+      <input id="rx-med" type="text" placeholder="Medicine name (e.g. Shelcal 500)" class="w-full px-3.5 py-2 rounded bg-surface-container border border-outline font-body text-body-md">
+      <input id="rx-dose" type="text" placeholder="Dosage &amp; duration (e.g. 1 tab daily · 10 days)" class="w-full px-3.5 py-2 rounded bg-surface-container border border-outline font-body text-body-md">
+      <button type="button" onclick="saveRx()" class="w-full py-2.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg">Issue Prescription</button>
+    </section>
+
+    <!-- Patient Queries -->
+    <section class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-2.5">
+      <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Patient Query</h3>
+      <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Aarav Sharma: &#34;Can I resume light walking after discharge tomorrow?&#34;</p>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="this.textContent=&#39;Replied: Yes, light walks allowed&#39;; this.disabled=true;" class="px-4 py-2 rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface hover:bg-primary-container">Reply: Yes, light walks</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let approved = false;
+    function toggleDischargeApproval() {
+      approved = !approved;
+      const badge = document.getElementById('discharge-badge');
+      const btn = document.getElementById('approve-discharge-btn').querySelector('span');
+      if (approved) {
+        badge.textContent = 'Discharge Approved';
+        badge.className = 'px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        btn.textContent = 'Discharge Approved ✓';
+      } else {
+        badge.textContent = 'Pending Review';
+        badge.className = 'px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm';
+        btn.textContent = 'Approve Discharge';
+      }
+    }
+
+    function addDoctorNote(e) {
+      e.preventDefault();
+      const input = document.getElementById('note-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded bg-surface-container-low border border-outline';
+      div.innerHTML = `<p class="font-body text-label-sm text-on-surface">${val}</p><p class="font-label text-label-sm text-on-surface-variant mt-1">Just now</p>`;
+      document.getElementById('notes-list').prepend(div);
+      input.value = '';
+    }
+
+    function toggleRxModal() {
+      const m = document.getElementById('rx-modal');
+      m.hidden = !m.hidden;
+    }
+
+    function saveRx() {
+      const med = document.getElementById('rx-med').value.trim();
+      const dose = document.getElementById('rx-dose').value.trim();
+      if (!med) return;
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded bg-primary-container/50 border border-outline';
+      div.innerHTML = `<p class="font-title text-label-sm text-on-surface">Rx Issued: ${med} — ${dose || 'As directed'}</p>`;
+      document.getElementById('notes-list').prepend(div);
+      document.getElementById('rx-med').value = '';
+      document.getElementById('rx-dose').value = '';
+      toggleRxModal();
+    }
+
+    function selectPatient(id) {
+      const aarav = document.getElementById('pat-aarav');
+      const meera = document.getElementById('pat-meera');
+      if (id === 'meera') {
+        meera.className = 'p-3 rounded-lg border border-primary-deep bg-primary-container text-left flex items-center gap-2.5';
+        aarav.className = 'p-3 rounded-lg border border-outline bg-surface-container text-left flex items-center gap-2.5';
+        document.getElementById('clin-name').textContent = 'Meera Nair, 45F';
+        document.getElementById('clin-id').textContent = 'SL-2026-4815 · B+ · Day 2';
+        document.getElementById('clin-history').textContent = 'History: Mild hypertension. Admitted for observation post-migraine episode. Vitals normal (BP 124/80).';
+      } else {
+        aarav.className = 'p-3 rounded-lg border border-primary-deep bg-primary-container text-left flex items-center gap-2.5';
+        meera.className = 'p-3 rounded-lg border border-outline bg-surface-container text-left flex items-center gap-2.5';
+        document.getElementById('clin-name').textContent = 'Aarav Sharma, 32M';
+        document.getElementById('clin-id').textContent = 'SL-2026-4829 · O+ · Day 3';
+        document.getElementById('clin-history').textContent = 'History: Penicillin allergy. Admitted for post-viral fever & dehydration. Morning vitals stable (98.4°F, BP 118/76).';
+      }
+    }
+  </script>
+
+
+</body></html>

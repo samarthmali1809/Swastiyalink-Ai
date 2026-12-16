@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8A9B83;
+  --color-on-primary: #111F0E;
+  --color-primary-deep: #53634E;
+  --color-on-primary-deep: #FFFFFF;
+  --color-primary-container: #E4F6DB;
+  --color-on-primary-container: #263422;
+  --color-secondary: #9EAFB9;
+  --color-on-secondary: #0D1E25;
+  --color-secondary-container: #E2F3FE;
+  --color-on-secondary-container: #23333B;
+  --color-accent: #D8C8B5;
+  --color-on-accent: #221A0E;
+  --color-accent-container: #F1E0CC;
+  --color-on-accent-container: #382F22;
+  --color-surface: #F8F7F3;
+  --color-on-surface: #292C29;
+  --color-surface-container: #FFFFFF;
+  --color-on-surface-container: #292C29;
+  --color-surface-container-low: #F2F1ED;
+  --color-on-surface-variant: #5C6058;
+  --color-warm-grey: #858780;
+  --color-outline: #E9E7E1;
+  --color-outline-variant: #C7C7C3;
+  --color-success: #3C6E47;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E4F6DB;
+  --color-on-success-container: #111F0E;
+  --color-warning: #8C6218;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFEEDB;
+  --color-on-warning-container: #221A0E;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 16px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 20px;
+  --spacing-gutter-xl: 28px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 20px;
+
+  --font-display: "Nunito Sans", sans-serif;
+  --font-headline: "Nunito Sans", sans-serif;
+  --font-title: "Nunito Sans", sans-serif;
+  --font-body: "Varela Round", sans-serif;
+  --font-label: "Nunito Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.4px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0.2px;
+  --text-mono-md--font-weight: 500;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot-1 {
+  animation: dotPulse 1.2s infinite 0s;
+}
+.typing-dot-2 {
+  animation: dotPulse 1.2s infinite 0.2s;
+}
+.typing-dot-3 {
+  animation: dotPulse 1.2s infinite 0.4s;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.orb-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+.orb-ring {
+  animation: ringPulse 2.2s ease-out infinite;
+}
+.wave-1 {
+  animation: waveBar 0.9s ease-in-out infinite 0s;
+}
+.wave-2 {
+  animation: waveBar 0.9s ease-in-out infinite 0.15s;
+}
+.wave-3 {
+  animation: waveBar 0.9s ease-in-out infinite 0.3s;
+}
+.wave-4 {
+  animation: waveBar 0.9s ease-in-out infinite 0.45s;
+}
+.wave-5 {
+  animation: waveBar 0.9s ease-in-out infinite 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-breathe,
+  .orb-ring,
+  .wave-1,
+  .wave-2,
+  .wave-3,
+  .wave-4,
+  .wave-5,
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none;
+  }
+}

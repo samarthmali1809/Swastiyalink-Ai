@@ -1,0 +1,6 @@
+{
+  "name": "SwasthyaLink AI",
+  "description": "Connected hospital care, paperless admission, Swasthya AI companion, digital prescriptions, billing, and discharge portal.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

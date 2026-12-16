@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swasthya AI — Voice Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f89b2a80fada428===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A9B83',
+        'on-primary': '#111F0E',
+        'primary-deep': '#53634E',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#E4F6DB',
+        'on-primary-container': '#263422',
+        'secondary': '#9EAFB9',
+        'on-secondary': '#0D1E25',
+        'secondary-container': '#E2F3FE',
+        'on-secondary-container': '#23333B',
+        'accent': '#D8C8B5',
+        'on-accent': '#221A0E',
+        'accent-container': '#F1E0CC',
+        'on-accent-container': '#382F22',
+        'surface': '#F8F7F3',
+        'on-surface': '#292C29',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#292C29',
+        'surface-container-low': '#F2F1ED',
+        'on-surface-variant': '#5C6058',
+        'warm-grey': '#858780',
+        'outline': '#E9E7E1',
+        'outline-variant': '#C7C7C3',
+        'success': '#3C6E47',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F6DB',
+        'on-success-container': '#111F0E',
+        'warning': '#8C6218',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDB',
+        'on-warning-container': '#221A0E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.08); opacity: 1; } }
+    @keyframes ringPulse { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1.35); opacity: 0; } }
+    @keyframes waveBar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    .orb-breathe { animation: breathe 3s ease-in-out infinite; }
+    .orb-ring { animation: ringPulse 2.2s ease-out infinite; }
+    .wave-1 { animation: waveBar 0.9s ease-in-out infinite 0.0s; }
+    .wave-2 { animation: waveBar 0.9s ease-in-out infinite 0.15s; }
+    .wave-3 { animation: waveBar 0.9s ease-in-out infinite 0.3s; }
+    .wave-4 { animation: waveBar 0.9s ease-in-out infinite 0.45s; }
+    .wave-5 { animation: waveBar 0.9s ease-in-out infinite 0.2s; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-8">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between">
+      <a href="../swasthya-ai-chat/SwasthyaAIChat.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface shadow-sm hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-label-lg">chat_bubble</span>
+        <span data-design-text-token="label-sm">Text Chat</span>
+      </a>
+      <span id="voice-badge" class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Listening</span>
+    </header>
+
+    <!-- Center AI Orb & Waveform -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-8 text-center py-6">
+      <!-- Animated Circular AI Orb -->
+      <div class="relative flex items-center justify-center w-56 h-56">
+        <div id="orb-ring-outer" class="absolute inset-0 rounded-full bg-primary/20 orb-ring"></div>
+        <div class="absolute inset-4 rounded-full bg-secondary/25 orb-breathe"></div>
+        <div id="orb-core" class="relative w-36 h-36 rounded-full bg-primary-deep text-on-primary-deep flex items-center justify-center shadow-lg orb-breathe">
+          <span class="material-symbols-outlined text-display-lg" id="orb-icon">graphic_eq</span>
+        </div>
+      </div>
+
+      <!-- Animated Audio Waveform -->
+      <div class="flex items-center justify-center gap-2 h-10" aria-hidden="true">
+        <span class="w-1.5 h-8 rounded-full bg-primary-deep wave-1"></span>
+        <span class="w-1.5 h-10 rounded-full bg-primary wave-2"></span>
+        <span class="w-1.5 h-6 rounded-full bg-secondary wave-3"></span>
+        <span class="w-1.5 h-10 rounded-full bg-primary-deep wave-4"></span>
+        <span class="w-1.5 h-7 rounded-full bg-primary wave-5"></span>
+      </div>
+
+      <!-- State Transcript -->
+      <div class="flex flex-col gap-2 max-w-[310px]">
+        <h1 id="voice-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Listening to you...</h1>
+        <p id="voice-transcript" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">&#34;When should I take my evening Augmentin tablet?&#34;</p>
+      </div>
+
+      <!-- State Simulator Pills -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="setVoiceState(&#39;listening&#39;)" class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface hover:bg-primary-container">Listening</button>
+        <button type="button" onclick="setVoiceState(&#39;processing&#39;)" class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface hover:bg-secondary-container">Processing</button>
+        <button type="button" onclick="setVoiceState(&#39;speaking&#39;)" class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface hover:bg-accent-container">Speaking</button>
+      </div>
+    </main>
+
+    <!-- Bottom Mic & End Controls -->
+    <footer class="flex items-center justify-center gap-6 pb-4">
+      <a href="../swasthya-ai-chat/SwasthyaAIChat.html" aria-label="Return to text chat" class="w-14 h-14 rounded-full bg-surface-container border border-outline text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">keyboard</span>
+      </a>
+
+      <button type="button" onclick="cycleVoiceState()" aria-label="Toggle microphone state" class="w-20 h-20 rounded-full bg-primary-deep text-on-primary-deep flex items-center justify-center shadow-lg hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-headline-lg">mic</span>
+      </button>
+
+      <a href="../patient-home/PatientHomeDashboard.html" aria-label="End voice conversation" class="w-14 h-14 rounded-full bg-error-container text-on-error-container flex items-center justify-center shadow-sm hover:opacity-90">
+        <span class="material-symbols-outlined text-title-md">call_end</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    let currentState = 'listening';
+    const states = ['listening', 'processing', 'speaking'];
+
+    function setVoiceState(state) {
+      currentState = state;
+      const badge = document.getElementById('voice-badge');
+      const heading = document.getElementById('voice-heading');
+      const transcript = document.getElementById('voice-transcript');
+      const icon = document.getElementById('orb-icon');
+
+      if (state === 'listening') {
+        badge.textContent = 'Listening';
+        badge.className = 'px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+        heading.textContent = 'Listening to you...';
+        transcript.textContent = '"When should I take my evening Augmentin tablet?"';
+        icon.textContent = 'mic';
+      } else if (state === 'processing') {
+        badge.textContent = 'Processing';
+        badge.className = 'px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm';
+        heading.textContent = 'Checking your prescription...';
+        transcript.textContent = 'Reviewing Dr. Ananya Deshmukh’s active medication schedule.';
+        icon.textContent = 'hourglass_top';
+      } else {
+        badge.textContent = 'Speaking';
+        badge.className = 'px-3.5 py-1.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm';
+        heading.textContent = 'Swasthya AI Speaking';
+        transcript.textContent = '"Take Augmentin 625 Duo after dinner around 9:00 PM. This is guidance from your chart, not a new prescription."';
+        icon.textContent = 'volume_up';
+      }
+    }
+
+    function cycleVoiceState() {
+      const nextIndex = (states.indexOf(currentState) + 1) % states.length;
+      setVoiceState(states[nextIndex]);
+    }
+  </script>
+
+
+</body></html>

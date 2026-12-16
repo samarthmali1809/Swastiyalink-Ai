@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwasthyaLink AI — Digital Admission</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f89b2a80fada428===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A9B83',
+        'on-primary': '#111F0E',
+        'primary-deep': '#53634E',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#E4F6DB',
+        'on-primary-container': '#263422',
+        'secondary': '#9EAFB9',
+        'on-secondary': '#0D1E25',
+        'secondary-container': '#E2F3FE',
+        'on-secondary-container': '#23333B',
+        'accent': '#D8C8B5',
+        'on-accent': '#221A0E',
+        'accent-container': '#F1E0CC',
+        'on-accent-container': '#382F22',
+        'surface': '#F8F7F3',
+        'on-surface': '#292C29',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#292C29',
+        'surface-container-low': '#F2F1ED',
+        'on-surface-variant': '#5C6058',
+        'warm-grey': '#858780',
+        'outline': '#E9E7E1',
+        'outline-variant': '#C7C7C3',
+        'success': '#3C6E47',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F6DB',
+        'on-success-container': '#111F0E',
+        'warning': '#8C6218',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDB',
+        'on-warning-container': '#221A0E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-6">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <a href="../patient-home/PatientHomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline text-on-surface shadow-sm hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">arrow_back_ios_new</span>
+      </a>
+      <div class="text-center">
+        <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Paperless Admission</h1>
+        <p id="step-label" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Step 1 of 7 · Personal Info</p>
+      </div>
+      <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-label-sm tabular-nums" id="step-counter">1/7</div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden mb-6">
+      <div id="progress-bar" class="h-full bg-primary-deep rounded-full transition-all duration-surface-enter" style="width: 14%;"></div>
+    </div>
+
+    <!-- Multi-Step Form Content -->
+    <main class="flex-1 flex flex-col gap-4">
+      <div id="validation-alert" class="px-4 py-2.5 rounded-lg bg-error-container text-on-error-container font-body text-label-sm" role="alert" hidden>
+        Please fill in the required fields before continuing.
+      </div>
+
+      <!-- Step 1: Personal Information -->
+      <section id="adm-step-1" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Personal Information</h2>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Full Legal Name *</span>
+          <input id="adm-name" type="text" value="Aarav Sharma" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Age *</span>
+            <input id="adm-age" type="number" value="32" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Gender</span>
+            <select class="w-full px-3 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Emergency Contact *</span>
+          <input id="adm-emergency" type="tel" value="Priya Sharma · +91 98201 44519" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+        </label>
+      </section>
+
+      <!-- Step 2: Medical History -->
+      <section id="adm-step-2" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4" hidden>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Medical History</h2>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Known Allergies</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="this.classList.toggle(&#39;bg-accent-container&#39;)" class="px-3.5 py-1.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm border border-outline">Penicillin</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-accent-container&#39;)" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm border border-outline">Sulfa Drugs</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-accent-container&#39;)" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm border border-outline">None</button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Current Symptoms / Reason for Admission</span>
+          <textarea rows="3" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">Persistent high fever for 3 days with mild dehydration; advised observation by Dr. Ananya Deshmukh.</textarea>
+        </label>
+      </section>
+
+      <!-- Step 3: Document Uploads -->
+      <section id="adm-step-3" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4" hidden>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Document Uploads</h2>
+        <div class="flex flex-col gap-3">
+          <button type="button" onclick="markUploaded(this, &#39;Aadhaar_Card_Aarav.pdf&#39;)" class="w-full p-4 rounded-lg border border-dashed border-primary bg-surface-container-low flex items-center justify-between text-left hover:bg-primary-container/40">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary-deep text-headline-md">badge</span>
+              <div>
+                <p class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Aadhaar / ABHA ID</p>
+                <p class="doc-status font-body text-label-sm text-primary-deep" data-design-text-token="label-sm">Uploaded · Aadhaar_Aarav.pdf</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary-deep">check_circle</span>
+          </button>
+
+          <button type="button" onclick="markUploaded(this, &#39;StarHealth_Policy_884120.pdf&#39;)" class="w-full p-4 rounded-lg border border-dashed border-outline-variant bg-surface-container-low flex items-center justify-between text-left hover:bg-primary-container/40">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary text-headline-md">upload_file</span>
+              <div>
+                <p class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Health Insurance Card</p>
+                <p class="doc-status font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tap to simulate upload</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">add_circle</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 4: Department Selection -->
+      <section id="adm-step-4" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-3" hidden>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Select Department</h2>
+        <div class="grid grid-cols-1 gap-2.5" id="dept-list">
+          <button type="button" onclick="selectDept(this)" class="dept-btn p-3.5 rounded-lg border border-primary-deep bg-primary-container text-left flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">General Medicine</p>
+              <p class="font-body text-label-sm text-on-primary-container" data-design-text-token="label-sm">Dr. Ananya Deshmukh · Ward 4B</p>
+            </div>
+            <span class="material-symbols-outlined text-primary-deep">radio_button_checked</span>
+          </button>
+          <button type="button" onclick="selectDept(this)" class="dept-btn p-3.5 rounded-lg border border-outline bg-surface-container-low text-left flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cardiology</p>
+              <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dr. Rohan Kulkarni · Ward 2A</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">radio_button_unchecked</span>
+          </button>
+          <button type="button" onclick="selectDept(this)" class="dept-btn p-3.5 rounded-lg border border-outline bg-surface-container-low text-left flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Orthopedics</p>
+              <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dr. Vikram Joshi · Ward 3C</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 5: Admission Details -->
+      <section id="adm-step-5" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4" hidden>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Admission Details</h2>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Preferred Room Type</span>
+          <select class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+            <option>Single Private Room (₹4,500/day)</option>
+            <option>Semi-Private Room (₹2,800/day)</option>
+            <option>General Care Ward (₹1,500/day)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admission Date</span>
+          <input type="date" value="2026-12-14" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+        </label>
+      </section>
+
+      <!-- Step 6: Digital Consent -->
+      <section id="adm-step-6" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4" hidden>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Digital Consent</h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">I authorize Sahyadri Care Hospital to perform diagnostic evaluations and clinical care under Dr. Ananya Deshmukh.</p>
+        <label class="flex items-start gap-3 p-3 rounded bg-surface-container-low border border-outline cursor-pointer">
+          <input id="consent-check" type="checkbox" checked class="mt-1 rounded text-primary-deep focus:ring-primary-deep">
+          <span class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">I confirm all medical history &amp; insurance details are accurate and consent to paperless admission.</span>
+        </label>
+      </section>
+
+      <!-- Step 7: Admission Confirmation -->
+      <section id="adm-step-7" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col items-center text-center gap-4" hidden>
+        <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg">verified</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Admission Confirmed</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Your paperless check-in at Sahyadri Care Hospital is complete.</p>
+        </div>
+        <div class="w-full bg-surface-container-low rounded-lg p-4 border border-outline flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Assigned Patient ID</span>
+          <span class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">SL-2026-4829</span>
+          <span class="font-body text-label-sm text-primary-deep" data-design-text-token="label-sm">Ward 4B · Bed 12 · Dr. Ananya Deshmukh</span>
+        </div>
+        <a href="../patient-home/PatientHomeDashboard.html" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg shadow-sm">
+          <span data-design-text-token="label-lg">Go to Patient Dashboard</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Stepper Controls -->
+    <footer id="adm-footer" class="flex items-center gap-3 pt-4">
+      <button id="prev-step-btn" type="button" onclick="changeStep(-1)" class="px-5 py-3.5 rounded-full bg-surface-container border border-outline font-label text-label-lg text-on-surface" hidden>
+        <span data-design-text-token="label-lg">Back</span>
+      </button>
+      <button id="next-step-btn" type="button" onclick="changeStep(1)" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+        <span id="next-step-text" data-design-text-token="label-lg">Save &amp; Continue</span>
+        <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    let step = 1;
+    const labels = [
+      'Personal Info', 'Medical History', 'Document Uploads',
+      'Department', 'Admission Details', 'Digital Consent', 'Confirmed'
+    ];
+
+    function changeStep(delta) {
+      const alertBox = document.getElementById('validation-alert');
+      alertBox.hidden = true;
+
+      if (delta > 0 && step === 1) {
+        const name = document.getElementById('adm-name').value.trim();
+        const age = document.getElementById('adm-age').value.trim();
+        if (!name || !age) {
+          alertBox.hidden = false;
+          return;
+        }
+      }
+      if (delta > 0 && step === 6 && !document.getElementById('consent-check').checked) {
+        alertBox.textContent = 'Please accept the digital consent checkbox to complete admission.';
+        alertBox.hidden = false;
+        return;
+      }
+
+      document.getElementById('adm-step-' + step).hidden = true;
+      step = Math.min(7, Math.max(1, step + delta));
+      document.getElementById('adm-step-' + step).hidden = false;
+
+      document.getElementById('step-label').textContent = 'Step ' + step + ' of 7 · ' + labels[step - 1];
+      document.getElementById('step-counter').textContent = step + '/7';
+      document.getElementById('progress-bar').style.width = Math.round((step / 7) * 100) + '%';
+
+      document.getElementById('prev-step-btn').hidden = (step === 1 || step === 7);
+      document.getElementById('adm-footer').hidden = (step === 7);
+      document.getElementById('next-step-text').textContent = (step === 6) ? 'Confirm Admission' : 'Save & Continue';
+    }
+
+    function markUploaded(btn, filename) {
+      const status = btn.querySelector('.doc-status');
+      status.textContent = 'Uploaded · ' + filename;
+      status.classList.remove('text-on-surface-variant');
+      status.classList.add('text-primary-deep');
+    }
+
+    function selectDept(btn) {
+      document.querySelectorAll('.dept-btn').forEach(el => {
+        el.className = 'dept-btn p-3.5 rounded-lg border border-outline bg-surface-container-low text-left flex items-center justify-between';
+        el.querySelector('.material-symbols-outlined').textContent = 'radio_button_unchecked';
+      });
+      btn.className = 'dept-btn p-3.5 rounded-lg border border-primary-deep bg-primary-container text-left flex items-center justify-between';
+      btn.querySelector('.material-symbols-outlined').textContent = 'radio_button_checked';
+    }
+  </script>
+
+
+</body></html>

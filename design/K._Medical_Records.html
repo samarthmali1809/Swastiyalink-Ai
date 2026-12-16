@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwasthyaLink AI — Medical Records</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f89b2a80fada428===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A9B83',
+        'on-primary': '#111F0E',
+        'primary-deep': '#53634E',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#E4F6DB',
+        'on-primary-container': '#263422',
+        'secondary': '#9EAFB9',
+        'on-secondary': '#0D1E25',
+        'secondary-container': '#E2F3FE',
+        'on-secondary-container': '#23333B',
+        'accent': '#D8C8B5',
+        'on-accent': '#221A0E',
+        'accent-container': '#F1E0CC',
+        'on-accent-container': '#382F22',
+        'surface': '#F8F7F3',
+        'on-surface': '#292C29',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#292C29',
+        'surface-container-low': '#F2F1ED',
+        'on-surface-variant': '#5C6058',
+        'warm-grey': '#858780',
+        'outline': '#E9E7E1',
+        'outline-variant': '#C7C7C3',
+        'success': '#3C6E47',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F6DB',
+        'on-success-container': '#111F0E',
+        'warning': '#8C6218',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDB',
+        'on-warning-container': '#221A0E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface relative flex flex-col">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-6 pb-3 flex items-center justify-between gap-3">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Medical Records</h1>
+        <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ABHA Linked · SL-2026-4829</p>
+      </div>
+      <button type="button" onclick="simulateUpload()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-sm shadow-sm hover:opacity-95">
+        <span class="material-symbols-outlined text-label-lg">upload_file</span>
+        <span data-design-text-token="label-sm">Upload</span>
+      </button>
+    </header>
+
+    <!-- Category Filter Chips -->
+    <div class="px-page-margin pb-3 flex items-center gap-2 overflow-x-auto">
+      <button type="button" onclick="filterRecords(&#39;all&#39;, this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-sm">All</button>
+      <button type="button" onclick="filterRecords(&#39;lab&#39;, this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-sm">Lab Reports</button>
+      <button type="button" onclick="filterRecords(&#39;rx&#39;, this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-sm">Prescriptions</button>
+      <button type="button" onclick="filterRecords(&#39;notes&#39;, this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-sm">Doctor Notes</button>
+    </div>
+
+    <!-- Date-wise Records List -->
+    <main id="records-list" class="flex-1 px-page-margin pb-28 flex flex-col gap-4">
+      <div id="upload-banner" class="p-3 rounded-lg bg-primary-container text-on-primary-container font-body text-label-sm" hidden>
+        New document &#34;External_ECG_Report.pdf&#34; added to your records.
+      </div>
+
+      <!-- 16 Dec 2026 -->
+      <section class="flex flex-col gap-2.5">
+        <p class="font-label text-label-sm text-on-surface-variant px-1" data-design-text-token="label-sm">16 Dec 2026</p>
+        <article data-cat="lab" onclick="this.querySelector(&#39;.rec-detail&#39;).hidden = !this.querySelector(&#39;.rec-detail&#39;).hidden" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-2 cursor-pointer">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md">science</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">CBC &amp; CRP Blood Panel</h2>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sahyadri Diagnostics · Normal</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </div>
+          <p class="rec-detail font-body text-label-sm text-on-surface-variant pt-2 border-t border-outline" hidden>Hemoglobin: 14.2 g/dL · WBC: 7,400 /µL · CRP: 3.1 mg/L (Improving).</p>
+        </article>
+      </section>
+
+      <!-- 15 Dec 2026 -->
+      <section class="flex flex-col gap-2.5">
+        <p class="font-label text-label-sm text-on-surface-variant px-1" data-design-text-token="label-sm">15 Dec 2026</p>
+        <article data-cat="rx" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">medication</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">In-Patient Prescription</h2>
+              <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dr. Ananya Deshmukh · 3 items</p>
+            </div>
+          </div>
+          <a href="../digital-prescriptions/DigitalPrescriptions.html" class="font-label text-label-sm text-primary-deep">Open</a>
+        </article>
+
+        <article data-cat="notes" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">clinical_notes</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ward Round Progress Note</h2>
+              <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Fever subsided; oral diet resumed</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 14 Dec 2026 -->
+      <section class="flex flex-col gap-2.5">
+        <p class="font-label text-label-sm text-on-surface-variant px-1" data-design-text-token="label-sm">14 Dec 2026</p>
+        <article data-cat="lab" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">description</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Admission &amp; Aadhaar KYC</h2>
+              <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Verified PDF · Star Health Linked</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating iOS Bottom Navigation (4 Tabs) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[358px] bg-surface-container/95 border border-outline rounded-full px-2 py-2 shadow-lg z-30 grid grid-cols-4 gap-1">
+      <a href="../patient-home/PatientHomeDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../swasthya-ai-chat/SwasthyaAIChat.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">auto_awesome</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Chat</span>
+      </a>
+      <a href="../medical-records/MedicalRecords.html" class="flex flex-col items-center justify-center py-1.5 rounded-full bg-primary-deep text-on-primary-deep">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">folder_shared</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Records</span>
+      </a>
+      <a href="../profile-settings/ProfileSettings.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function filterRecords(cat, btn) {
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.className = 'filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-sm';
+      });
+      btn.className = 'filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-sm';
+
+      document.querySelectorAll('#records-list article').forEach(card => {
+        card.hidden = (cat !== 'all' && card.dataset.cat !== cat);
+      });
+    }
+
+    function simulateUpload() {
+      const b = document.getElementById('upload-banner');
+      b.hidden = false;
+      setTimeout(() => { b.hidden = true; }, 3500);
+    }
+  </script>
+
+
+</body></html>

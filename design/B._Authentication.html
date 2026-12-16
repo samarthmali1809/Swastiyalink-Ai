@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwasthyaLink AI — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f89b2a80fada428===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A9B83',
+        'on-primary': '#111F0E',
+        'primary-deep': '#53634E',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#E4F6DB',
+        'on-primary-container': '#263422',
+        'secondary': '#9EAFB9',
+        'on-secondary': '#0D1E25',
+        'secondary-container': '#E2F3FE',
+        'on-secondary-container': '#23333B',
+        'accent': '#D8C8B5',
+        'on-accent': '#221A0E',
+        'accent-container': '#F1E0CC',
+        'on-accent-container': '#382F22',
+        'surface': '#F8F7F3',
+        'on-surface': '#292C29',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#292C29',
+        'surface-container-low': '#F2F1ED',
+        'on-surface-variant': '#5C6058',
+        'warm-grey': '#858780',
+        'outline': '#E9E7E1',
+        'outline-variant': '#C7C7C3',
+        'success': '#3C6E47',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F6DB',
+        'on-success-container': '#111F0E',
+        'warning': '#8C6218',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDB',
+        'on-warning-container': '#221A0E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Nunito Sans"', 'sans-serif'],
+        'headline': ['"Nunito Sans"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <a href="../splash-onboarding/SplashOnboarding.html" aria-label="Back to onboarding" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline text-on-surface shadow-sm hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md">arrow_back_ios_new</span>
+      </a>
+      <span class="px-3 py-1 rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Demo Access</span>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex-1 flex flex-col justify-center gap-6 py-4">
+      <div class="flex flex-col gap-1.5">
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Welcome back</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sign in with your mobile number or pick a demo role to explore SwasthyaLink AI.</p>
+      </div>
+
+      <!-- Step 1: Phone Login -->
+      <section id="step-phone" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mobile Number</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-title-md" aria-hidden="true">call</span>
+            <input id="phone-input" type="tel" value="+91 98201 44510" inputmode="numeric" class="w-full pl-11 pr-4 py-3 rounded bg-surface-container-low border border-outline text-on-surface font-body text-body-md focus:outline-none focus:border-primary-deep focus:ring-1 focus:ring-primary-deep">
+          </div>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">We will simulate a 4-digit OTP verification</span>
+        </label>
+
+        <button type="button" onclick="showOtpStep()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+          <span data-design-text-token="label-lg">Send OTP</span>
+        </button>
+
+        <button type="button" onclick="showRegisterStep()" class="text-center font-label text-label-sm text-primary-deep hover:underline py-1">
+          <span data-design-text-token="label-sm">New patient? Create profile</span>
+        </button>
+      </section>
+
+      <!-- Step 2: OTP Verification -->
+      <section id="step-otp" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-4" hidden>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Verify OTP</h2>
+            <p class="font-body text-label-sm text-on-surface-variant" id="otp-sent-to" data-design-text-token="label-sm">Sent to +91 98201 44510</p>
+          </div>
+          <button type="button" onclick="showPhoneStep()" class="font-label text-label-sm text-primary-deep">Edit</button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3">
+          <input type="text" maxlength="1" value="4" class="otp-box text-center py-3 rounded bg-surface-container-low border border-outline font-mono text-headline-md text-on-surface tabular-nums focus:border-primary-deep focus:ring-1 focus:ring-primary-deep">
+          <input type="text" maxlength="1" value="8" class="otp-box text-center py-3 rounded bg-surface-container-low border border-outline font-mono text-headline-md text-on-surface tabular-nums focus:border-primary-deep focus:ring-1 focus:ring-primary-deep">
+          <input type="text" maxlength="1" value="2" class="otp-box text-center py-3 rounded bg-surface-container-low border border-outline font-mono text-headline-md text-on-surface tabular-nums focus:border-primary-deep focus:ring-1 focus:ring-primary-deep">
+          <input type="text" maxlength="1" value="9" class="otp-box text-center py-3 rounded bg-surface-container-low border border-outline font-mono text-headline-md text-on-surface tabular-nums focus:border-primary-deep focus:ring-1 focus:ring-primary-deep">
+        </div>
+
+        <a href="../patient-home/PatientHomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+          <span data-design-text-token="label-lg">Verify &amp; Continue</span>
+        </a>
+      </section>
+
+      <!-- Step 3: Patient Registration -->
+      <section id="step-register" class="bg-surface-container rounded-lg border border-outline p-gutter-md shadow-sm flex flex-col gap-3.5" hidden>
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Create Patient Profile</h2>
+          <button type="button" onclick="showPhoneStep()" class="font-label text-label-sm text-primary-deep">Back to Login</button>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Full Name</span>
+          <input type="text" placeholder="e.g. Aarav Sharma" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Age</span>
+            <input type="number" placeholder="32" class="w-full px-4 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Blood Group</span>
+            <select class="w-full px-3 py-2.5 rounded bg-surface-container-low border border-outline font-body text-body-md text-on-surface">
+              <option>O+</option><option>A+</option><option>B+</option><option>AB+</option>
+            </select>
+          </label>
+        </div>
+        <a href="../patient-home/PatientHomeDashboard.html" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary-deep text-on-primary-deep font-label text-label-lg shadow-sm hover:opacity-95">
+          <span data-design-text-token="label-lg">Create Profile &amp; Enter</span>
+        </a>
+      </section>
+
+      <!-- Demo Role Selection -->
+      <section class="flex flex-col gap-2.5">
+        <p class="font-label text-label-sm text-on-surface-variant px-1" data-design-text-token="label-sm">Quick Demo Role Selection</p>
+        <div class="grid grid-cols-2 gap-3">
+          <a href="../patient-home/PatientHomeDashboard.html" class="bg-surface-container rounded-lg border border-outline p-3.5 shadow-sm flex flex-col gap-2 hover:bg-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <div class="flex items-center justify-between">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAemEY3utQcntq6qcKdbr0GSumlZkCJe0lcS97THnK-IC2dmNhRdpdv-VqrUAzeqmj3AUh8I4PBp-LV8VoP_OMzjoFn6sqv7RunXmGEec-K-Jo8XimD9HiFwmmIREfmbQGt87qJi2kLf3y4rfSWcN2Oxr0839pVz817CFsYRQz2eFD9-gDN7eGCdUve0nrKsx8-MJQLDqITfRJlFrXjF5tgUpOQWM0z7_jXbLjvrPanNVnuwGmdgQ" alt="Aarav Sharma" class="w-10 h-10 rounded-full object-cover border border-outline" data-stitch-original-src="225077189a7ab4f2===../../images/patient_aarav.jpg">
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Patient</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aarav Sharma</p>
+              <p class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">SL-2026-4829</p>
+            </div>
+          </a>
+
+          <a href="../doctor-dashboard/DoctorDashboard.html" class="bg-surface-container rounded-lg border border-outline p-3.5 shadow-sm flex flex-col gap-2 hover:bg-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <div class="flex items-center justify-between">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD70BpFx-_l6NGYYsNEpJzgQ3Q4YbaPqXVEAjN3ZLJT6w7gA3pN6d5Gb1kcUoeeiqpjYilrDhBfJsU3e9ymA0DyQAHQiwImDZFcgzrIA2oaLzzzPxS9TZVrtCy8ITsdww4ly2B5xM1UDC11cXhKm46Ss_UdTbdTYK2PI4f8AvXPxbDBfmVEDl8yipCG08J_vE4_2GZAGTXaetGrU1UpErg4l2gs2DcITZexF3FRXl5eObYN3cqk" alt="Dr. Ananya Deshmukh" class="w-10 h-10 rounded-full object-cover border border-outline" data-stitch-original-src="0e911e9e345e66d0===../../images/doctor_ananya.jpg">
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Doctor</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dr. Ananya</p>
+              <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Internal Med</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center">
+      <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sahyadri Care Hospital · Paperless Demo Prototype</p>
+    </footer>
+  </div>
+
+  <script>
+    function showOtpStep() {
+      const phone = document.getElementById('phone-input').value || '+91 98201 44510';
+      document.getElementById('otp-sent-to').textContent = 'Sent to ' + phone;
+      document.getElementById('step-phone').hidden = true;
+      document.getElementById('step-register').hidden = true;
+      document.getElementById('step-otp').hidden = false;
+    }
+    function showPhoneStep() {
+      document.getElementById('step-phone').hidden = false;
+      document.getElementById('step-otp').hidden = true;
+      document.getElementById('step-register').hidden = true;
+    }
+    function showRegisterStep() {
+      document.getElementById('step-phone').hidden = true;
+      document.getElementById('step-otp').hidden = true;
+      document.getElementById('step-register').hidden = false;
+    }
+  </script>
+
+
+</body></html>
